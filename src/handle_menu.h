@@ -34,8 +34,5 @@ static const char *menu_items[] = {
 #define MARKER_CHAR '>'
 
 SelectedMenu get_menu_choice();
-static void draw_menu();
-static void draw_marker(int row, char marker);
-static int shortcut_select(int key);
 
 #endif

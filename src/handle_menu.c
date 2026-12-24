@@ -1,11 +1,15 @@
 #include "handle_menu.h"
 #include "key_input.h"
 
+static void draw_menu();
+static void draw_marker(int row, char marker);
+static int shortcut_select(int key);
+
 SelectedMenu get_menu_choice() {
   int selected = ADD;
   draw_menu();
   draw_marker(MENU_FIRST_ROW+selected, MARKER_CHAR);
-  while (true) {
+  while (1) {
     int key = read_key();
     int shortcut = shortcut_select(key);
     if (shortcut == EXIT) {
@@ -57,11 +61,11 @@ static int shortcut_select(int key) {
   if (key >= 'A' && key <= 'Z')
     key += 32;
   switch (key) {
-    case 't': case 'T': return ADD;
-    case 'u': case 'U': return UPDATE;
-    case 'h': case 'H': return DELETE_ITEM;
-    case 'l': case 'L': return LIST;
-    case 'k': case 'K': return EXIT;
+    case 't': return ADD;
+    case 'u': return UPDATE;
+    case 'h': return DELETE_ITEM;
+    case 'l': return LIST;
+    case 'k': return EXIT;
     default: return -1;
   }
 }
