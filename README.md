@@ -11,3 +11,9 @@ Sebuah Toko bangunan ingin membuat aplikasi yang dapat mengelola daftar inventor
 1. Hapus Data : menghapus satu menu tertentu (10)
 2. Tampilkan Data : menampilkan keseluruhan menu dengan ditampilkan per kelompok (15)
 3. Dapat menjelaskan deskripsi program kepada Asisten (25)
+
+## How to run
+| OS | Command |
+| --- | --- |
+| Windows | `gcc src/main.c src/handle_menu.c src/key_input_win.c -o app.exe` |
+| Linux | `gcc src/main.c src/handle_menu.c src/key_input_linux.c -o app` |

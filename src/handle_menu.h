@@ -1,3 +1,6 @@
+#ifndef HANDLE_MENU
+#define HANDLE_MENU
+
 #include <stdio.h>
 
 #define CLEAR_SCREEN    "\033[2J"
@@ -28,8 +31,11 @@ static const char *menu_items[] = {
 
 #define MENU_COUNT (sizeof(menu_items) / sizeof(menu_items[0]))
 #define MENU_FIRST_ROW 3
+#define MARKER_CHAR '>'
 
 SelectedMenu get_menu_choice();
 static void draw_menu();
 static void draw_marker(int row, char marker);
 static int shortcut_select(int key);
+
+#endif

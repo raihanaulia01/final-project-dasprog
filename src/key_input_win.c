@@ -23,3 +23,7 @@ int read_key(void) {
 
   return c;
 }
+
+// unused because windows doesn't need it
+void init_terminal() {}
+void reset_terminal() {}

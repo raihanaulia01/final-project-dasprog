@@ -9,7 +9,7 @@
 void init_terminal() {
   struct termios term;
   tcgetattr(STDIN_FILENO, &term);
-  term.c_lflag &= ~(ICANON | ECHO); // Disable canonical mode and echo
+  term.c_lflag &= ~(ICANON | ECHO);
   tcsetattr(STDIN_FILENO, TCSANOW, &term);
 }
 
