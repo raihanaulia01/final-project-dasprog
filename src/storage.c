@@ -25,7 +25,7 @@ int storage_load(char path[], Inventory *inventory) {
       continue;
     }
 
-    int item_type = atoi(data[0]);
+    int item_type = atoi(data[0]); // TODO this is unsafe, change to strtol? (maybe)
     if (item_type < 0 || item_type > 4) {
       printf("Data type '%d' is out of range 0-4.\n", item_type);
       continue;

@@ -51,6 +51,7 @@ static void draw_menu() {
   fflush(stdout);
 }
 
+// TODO add highlighting
 static void draw_marker(int row, char marker) {
   printf(CURSOR_POSITION, row, 2);
   printf("%c", marker);
