@@ -8,12 +8,17 @@ Sebuah Toko bangunan ingin membuat aplikasi yang dapat mengelola daftar inventor
 1. Menampilkan menu aplikasi dan dapat dinavigasi sesuai ketentuan (10)
 2. Tambah Data : menambahkan satu menu untuk kelompok menu tertentu (20)
 3. Ubah Data : mengubah satu menu yang sudah ada, baik itu nama menu, atau deskripsi maupun harganya (20)
-1. Hapus Data : menghapus satu menu tertentu (10)
-2. Tampilkan Data : menampilkan keseluruhan menu dengan ditampilkan per kelompok (15)
-3. Dapat menjelaskan deskripsi program kepada Asisten (25)
+4. Hapus Data : menghapus satu menu tertentu (10)
+5. Tampilkan Data : menampilkan keseluruhan menu dengan ditampilkan per kelompok (15)
+6. Dapat menjelaskan deskripsi program kepada Asisten (25)
 
 ## How to run
+### Compile first:
 | OS | Command |
 | --- | --- |
-| Windows | `gcc src/main.c src/handle_menu.c src/key_input_win.c -o app.exe` |
-| Linux | `gcc src/main.c src/handle_menu.c src/key_input_linux.c -o app` |
+| Windows | `gcc src/main.c src/handle_menu.c src/key_input_win.c src/inventory.c src/storage.c src/handle_inventory.c -o app.exe` |
+| Linux | `gcc src/main.c src/handle_menu.c src/key_input_linux.c src/inventory.c src/storage.c src/handle_inventory.c -o app` |
+
+### Run the executable:
+- Windows : `./app.exe`
+- Linux : `./app`
