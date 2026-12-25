@@ -71,6 +71,27 @@ static int input_item(int *type, char name[], char desc[], double *price) {
   return 0;
 }
 
+static int list_inventory(Inventory *inventory) {
+  if (inventory == NULL) return -1;
+  int n = inventory->size;
+  if (n == 0) {
+    printf("Inventory kosong\n");
+    return 0;
+  }
+  for (int t = SEMEN; t <= ELEKTRONIK; t++) {
+    printf("\n--- %s ---\n", type_name((ItemType)t));
+    for (int i = 0; i < inventory->size; i++) {
+      Item *current = inventory_at(inventory, i);
+      if (current->type == (ItemType)t) {
+        printf("%-3d | %-25s | %-35s | %-6f\n",
+               i + 1, current->name, current->description, current->price);
+      }
+    }
+  }
+  return 0;
+}
+
+
 int handle_add(Inventory *inventory) {
   printf(CLEAR_SCREEN);
   printf(CURSOR_HOME);
@@ -101,7 +122,7 @@ int handle_update(Inventory *inventory) {
   getchar(); // consume trailing newline
   index--;
   if (index < 0 || index >= inventory->size) {
-    printf("Index %d out of range.\n", index);
+    printf("Index %d out of range.\n", index+1);
     return -1;
   }
 
@@ -137,7 +158,7 @@ int handle_remove(Inventory *inventory) {
   getchar();
   index--;
   if (index < 0 || index >= inventory->size) {
-    printf("Index %d out of range.\n", index);
+    printf("Index %d out of range.\n", index+1);
     return -1;
   }
 
@@ -159,22 +180,9 @@ int handle_remove(Inventory *inventory) {
   return 0;
 }
 
-int list_inventory(Inventory *inventory) {
-  if (inventory == NULL) return -1;
+int handle_list(Inventory *inventory) {
   printf(CLEAR_SCREEN);
   printf(CURSOR_HOME);
-  int n = inventory->size;
   printf("/// Daftar Menu ///\n");
-  if (n == 0) {
-    printf("Inventory kosong\n");
-    return 0;
-  }
-  for (int i = 0; i < n; i++) {
-    Item *current = inventory_at(inventory, i);
-    printf("%-3d | %-10s | %-25s | %-35s | %-6f\n", 
-            i+1, type_name(current->type), current->name, 
-            current->description, current->price
-    );
-  }
-  return 0;
+  return list_inventory(inventory);
 }

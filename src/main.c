@@ -26,7 +26,7 @@ int main() {
       case ADD:         handle_add(&inventory); break;
       case UPDATE:      handle_update(&inventory); break;    
       case DELETE_ITEM: handle_remove(&inventory); break;
-      case LIST:        list_inventory(&inventory); break;
+      case LIST:        handle_list(&inventory); break;
       case EXIT:        reset_terminal(); return 0;
     }
 
