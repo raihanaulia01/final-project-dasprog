@@ -86,6 +86,7 @@ int handle_add(Inventory *inventory) {
   if (inventory_add(inventory, (ItemType)type, name, desc, price) == -1) {
     return -1;
   }
+  printf("Berhasil tambah data.\n");
   return 0;
 }
 
@@ -151,6 +152,7 @@ int handle_remove(Inventory *inventory) {
   getchar();
   if (option == 'Y') {
     if (inventory_remove(inventory, index) == -1) return -1;
+    printf("Berhasil hapus.\n");
   } else {
     printf("Cancelled remove.\n");
   }
