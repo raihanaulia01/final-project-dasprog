@@ -1,5 +1,5 @@
-3,Keramik kamar mandi,keramik yang dipakai buat di lantai kamar mandi (kl ga salah),15000.674200
-2,nippon paint,cat jepang kayaknya,56700.000000
-4,hand sanitizer,merek apalah,25000.000000
-5,ESP32,HiHu hahaha,100000.000000
-5,Arduino UNO R3,AI (Asli Ini),150000.000000
+3|Keramik kamar mandi|keramik yang dipakai buat di lantai kamar mandi (kl ga salah)|15000.674200
+2|nippon paint|cat jepang kayaknya|56700.000000
+4|hand sanitizer|merek apalah|25000.000000
+5|ESP32|HiHu hahaha|100000.000000
+5|Arduino UNO R3|AI (Asli Ini)|150000.000000

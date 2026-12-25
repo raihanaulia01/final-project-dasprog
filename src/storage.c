@@ -13,9 +13,9 @@ int storage_load(char path[], Inventory *inventory) {
     line[strcspn(line, "\r\n")] = '\0';
     char *data[5];
     int count = 0;
-    for (char *token = strtok(line, ",");
+    for (char *token = strtok(line, LINE_DELIMITER_STR);
         token != NULL && count < 5;
-        token = strtok(NULL, ",")) {
+        token = strtok(NULL, LINE_DELIMITER_STR)) {
         data[count++] = token;
     }
 
