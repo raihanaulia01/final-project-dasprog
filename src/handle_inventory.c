@@ -49,6 +49,7 @@ static int input_item(int *type, char name[], char desc[], double *price) {
     printf("Invalid price %s\n", price_input);
     return -1;
   }
+  return 0;
 }
 
 int handle_add(Inventory *inventory) {
@@ -58,7 +59,6 @@ int handle_add(Inventory *inventory) {
   int type;
   char name[NAME_MAX_LEN];
   char desc[DESC_MAX_LEN];
-  char price_input[32];
   double price;
   if (input_item(&type, name, desc, &price) == -1) {
     return -1;
@@ -80,8 +80,9 @@ int handle_update(Inventory *inventory) {
   scanf("%d", &index);
   getchar(); // consume trailing newline
   index--;
-  if (index < 0 || index > inventory->size) {
+  if (index < 0 || index >= inventory->size) {
     printf("Index %d out of range.\n", index);
+    return -1;
   }
 
   Item *item = inventory_at(inventory, index);
@@ -115,8 +116,9 @@ int handle_remove(Inventory *inventory) {
   scanf("%d", &index);
   getchar();
   index--;
-  if (index < 0 || index > inventory->size) {
+  if (index < 0 || index >= inventory->size) {
     printf("Index %d out of range.\n", index);
+    return -1;
   }
 
   Item *item = inventory_at(inventory, index);
@@ -153,4 +155,5 @@ int list_inventory(Inventory *inventory) {
             current->description, current->price
     );
   }
+  return 0;
 }
