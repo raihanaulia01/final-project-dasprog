@@ -1,16 +1,41 @@
 #include <stdio.h>
+#include "inventory.h"
+#include "storage.h"
 #include "handle_menu.h"
+#include "handle_inventory.h"
+#include "key_input.h"
+
+#define DATA_PATH "./data/data.txt"
 
 int main() {
-  int choice = get_menu_choice();
-  // printf("%d\n", choice);
-  // TODO actual flow of the program
-  switch (choice) {
-    case ADD:         printf("%d\n", ADD);break;
-    case UPDATE:      printf("%d\n", UPDATE);break;    
-    case DELETE_ITEM: printf("%d\n", DELETE_ITEM);break;
-    case LIST:        printf("%d\n", LIST);break;
-    case EXIT:        printf("%d\n", EXIT);break;
+  Inventory inventory;
+  if (init_inventory(&inventory) == -1) {
+    printf("Error initializing inventory.\n");
+    return 1;
   }
-  return 0;
+  if (storage_load(DATA_PATH, &inventory) == -1) {
+    printf("Error loading data at %s\n", DATA_PATH);
+    return 1;
+  }
+  init_terminal();
+
+  while (1) {
+    int choice = get_menu_choice();
+    printf("\n");
+    switch (choice) {
+      case ADD:         handle_add(&inventory); break;
+      case UPDATE:      break;    
+      case DELETE_ITEM: break;
+      case LIST:        list_inventory(&inventory); break;
+      case EXIT:        reset_terminal(); return 0;
+    }
+
+    if (storage_save(DATA_PATH, &inventory) == -1) {
+      printf("Error saving data to %s\n", DATA_PATH);
+      reset_terminal();
+      return 1;
+    }
+    printf("\n\nPress Enter to continue...");
+    getchar();
+  }
 }

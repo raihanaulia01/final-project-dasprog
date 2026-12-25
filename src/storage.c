@@ -26,12 +26,13 @@ int storage_load(char path[], Inventory *inventory) {
     }
 
     int item_type = atoi(data[0]); // TODO this is unsafe, change to strtol? (maybe)
-    if (item_type < 0 || item_type > 4) {
-      printf("Data type '%d' is out of range 0-4.\n", item_type);
+    if (item_type < 1 || item_type > 5) {
+      printf("Data type '%d' is out of range 1-5.\n", item_type);
       continue;
     }
     
     char *eptr;
+    errno = 0;
     double price = strtod(data[3], &eptr);
     if (*eptr != '\0' || errno == ERANGE || price < 0) {
       printf("Invalid price %s\n", data[3]);

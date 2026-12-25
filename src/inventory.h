@@ -1,6 +1,6 @@
 #ifndef INVENTORY_H
 #define INVENTORY_H
-typedef enum { SEMEN, CAT, KERAMIK, SANITASI, ELEKTRONIK } ItemType;
+typedef enum { SEMEN=1, CAT, KERAMIK, SANITASI, ELEKTRONIK } ItemType;
 
 #define NAME_MAX_LEN 128
 #define DESC_MAX_LEN 256
