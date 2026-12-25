@@ -4,6 +4,7 @@
 static void draw_menu();
 static void draw_marker(int row, char marker);
 static int shortcut_select(int key);
+static void set_cursor_to_end();
 
 SelectedMenu get_menu_choice() {
   int selected = ADD;
@@ -13,8 +14,7 @@ SelectedMenu get_menu_choice() {
     int key = read_key();
     int shortcut = shortcut_select(key);
     if (shortcut == EXIT) {
-      printf(CURSOR_POSITION, MENU_FIRST_ROW + (int)MENU_COUNT, 1);
-      fflush(stdout);
+      set_cursor_to_end();
       return EXIT;
     }
 
@@ -22,7 +22,8 @@ SelectedMenu get_menu_choice() {
       draw_marker(MENU_FIRST_ROW + selected, ' ');
       selected = shortcut;
       draw_marker(MENU_FIRST_ROW + selected, MARKER_CHAR);
-      continue;
+      set_cursor_to_end();
+      return selected;
     }
     
     if (key == KEY_UP) {
@@ -34,11 +35,15 @@ SelectedMenu get_menu_choice() {
       selected = (selected + 1) % (int)MENU_COUNT;
       draw_marker(MENU_FIRST_ROW + selected, MARKER_CHAR);
     } else if (key == KEY_ENTER) {
-      printf(CURSOR_POSITION, MENU_FIRST_ROW + (int)MENU_COUNT, 1);
-      fflush(stdout);
+      set_cursor_to_end();
       return selected;
     }
   }
+}
+
+static void set_cursor_to_end() {
+  printf(CURSOR_POSITION, MENU_FIRST_ROW + (int)MENU_COUNT, 1);
+  fflush(stdout);
 }
 
 static void draw_menu() {
