@@ -2,10 +2,12 @@
 #define INVENTORY_H
 typedef enum { SEMEN, CAT, KERAMIK, SANITASI, ELEKTRONIK } ItemType;
 
+#define NAME_MAX_LEN 128
+#define DESC_MAX_LEN 256
 typedef struct {
   ItemType type;
-  char name[128];
-  char description[256];
+  char name[NAME_MAX_LEN];
+  char description[DESC_MAX_LEN];
   double price;
 } Item;
 

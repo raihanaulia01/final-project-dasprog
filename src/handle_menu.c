@@ -1,5 +1,7 @@
 #include "handle_menu.h"
 #include "key_input.h"
+#include "terminal_constants.h"
+#include <stdio.h>
 
 static void draw_menu();
 static void draw_marker(int row, char marker);

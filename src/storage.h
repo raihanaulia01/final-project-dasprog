@@ -2,7 +2,9 @@
 #define STORAGE_H
 #include "inventory.h"
 
-#define LINE_BUFFER_SIZE 512
+// make sure buffer size is higher than 
+// NAME_MAX_LEN + DESC_MAX_LEN in inventory.h
+#define LINE_BUFFER_SIZE 512 
 #define LINE_DELIMITER ','
 
 int storage_load(char path[], Inventory *inventory);
