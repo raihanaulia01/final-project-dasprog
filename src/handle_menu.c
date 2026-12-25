@@ -4,38 +4,34 @@
 #include <stdio.h>
 
 static void draw_menu();
-static void draw_marker(int row, char marker);
+static void draw_row(int index, int is_selected);
 static int shortcut_select(int key);
 static void set_cursor_to_end();
 
 SelectedMenu get_menu_choice() {
   int selected = ADD;
   draw_menu();
-  draw_marker(MENU_FIRST_ROW+selected, MARKER_CHAR);
+  draw_row(selected, 1);
   while (1) {
     int key = read_key();
     int shortcut = shortcut_select(key);
-    if (shortcut == EXIT) {
-      set_cursor_to_end();
-      return EXIT;
-    }
 
     if (shortcut != -1) {
-      draw_marker(MENU_FIRST_ROW + selected, ' ');
+      draw_row(selected, 0);
       selected = shortcut;
-      draw_marker(MENU_FIRST_ROW + selected, MARKER_CHAR);
+      draw_row(selected, 1);
       set_cursor_to_end();
       return selected;
     }
     
     if (key == KEY_UP) {
-      draw_marker(MENU_FIRST_ROW + selected, ' ');
+      draw_row(selected, 0);
       selected = (selected + (int)MENU_COUNT - 1) % (int)MENU_COUNT;
-      draw_marker(MENU_FIRST_ROW + selected, MARKER_CHAR);
+      draw_row(selected, 1);
     } else if (key == KEY_DOWN) {
-      draw_marker(MENU_FIRST_ROW + selected, ' ');
+      draw_row(selected, 0);
       selected = (selected + 1) % (int)MENU_COUNT;
-      draw_marker(MENU_FIRST_ROW + selected, MARKER_CHAR);
+      draw_row(selected, 1);
     } else if (key == KEY_ENTER) {
       set_cursor_to_end();
       return selected;
@@ -58,10 +54,14 @@ static void draw_menu() {
   fflush(stdout);
 }
 
-// TODO add highlighting
-static void draw_marker(int row, char marker) {
-  printf(CURSOR_POSITION, row, 2);
-  printf("%c", marker);
+static void draw_row(int index, int is_selected) {
+  printf(CURSOR_POSITION, MENU_FIRST_ROW + index, 1);
+  if (is_selected) {
+    printf("%s %c%s %s", HIGHLIGHT, MARKER_CHAR, menu_items[index], RESET_STYLE);
+  }
+  else {
+    printf("  %s ", menu_items[index]);
+  }
   fflush(stdout);
 }
 

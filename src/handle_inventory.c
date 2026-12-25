@@ -118,7 +118,12 @@ int handle_update(Inventory *inventory) {
   list_inventory(inventory);
   printf("\nEnter index to update: ");
   int index = -1;
-  scanf("%d", &index);
+  
+  // TODO this automatically returns to the 
+  //      main menu when a character is entered. 
+  //      also the same in handle_remove.
+  //      check the return value of scanf?
+  scanf("%d", &index); 
   getchar(); // consume trailing newline
   index--;
   if (index < 0 || index >= inventory->size) {
