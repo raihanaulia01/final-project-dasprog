@@ -47,7 +47,7 @@ static void set_cursor_to_end() {
 static void draw_menu() {
   printf(CLEAR_SCREEN);
   printf(CURSOR_HOME);
-  printf("\nInventory Toko Bangunan\n");
+  printf("/// Inventory Toko Bangunan ///\n");
   for (int i = 0; i < MENU_COUNT; i++) {
     printf("  %s\n", menu_items[i]);
   }
