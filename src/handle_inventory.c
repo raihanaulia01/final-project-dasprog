@@ -17,6 +17,17 @@ static char *type_name(ItemType item_type) {
   return "unknown";
 }
 
+static int is_blank(const char *str) {
+  if (str == NULL) return 1;
+  while (*str != '\0') {
+    if (*str != ' ') {
+      return 0;
+    }
+    str++;
+  }
+  return 1;
+}
+
 static int input_item(int *type, char name[], char desc[], double *price) {
   printf("Kelompok:\n  1. Semen  2. Cat  3. Keramik  4. Sanitasi  5. Elektronik\n");
   printf("Masukkan kelompok menu (1-5): ");
@@ -32,9 +43,17 @@ static int input_item(int *type, char name[], char desc[], double *price) {
   printf("Nama      : ");
   fgets(name, NAME_MAX_LEN, stdin);
   name[strcspn(name, "\r\n")] = '\0';
+  if (is_blank(name)) {
+    printf("Nama tidak boleh kosong.\n");
+    return -1;
+  }
   
   printf("Deskripsi : ");
   fgets(desc, DESC_MAX_LEN, stdin);
+  if (is_blank(desc)) {
+    printf("Deskripsi tidak boleh kosong.\n");
+    return -1;
+  }
   desc[strcspn(desc, "\r\n")] = '\0';
 
   char price_input[32];
@@ -45,7 +64,7 @@ static int input_item(int *type, char name[], char desc[], double *price) {
   char *eptr;
   errno = 0;
   *price = strtod(price_input, &eptr);
-  if (*eptr != '\0' || errno == ERANGE || *price < 0) {
+  if (eptr == price_input || *eptr != '\0' || errno == ERANGE || *price < 0) {
     printf("Invalid price %s\n", price_input);
     return -1;
   }
