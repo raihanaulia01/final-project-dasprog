@@ -24,8 +24,8 @@ int main() {
     printf("\n");
     switch (choice) {
       case ADD:         handle_add(&inventory); break;
-      case UPDATE:      break;    
-      case DELETE_ITEM: break;
+      case UPDATE:      handle_update(&inventory); break;    
+      case DELETE_ITEM: handle_remove(&inventory); break;
       case LIST:        list_inventory(&inventory); break;
       case EXIT:        reset_terminal(); return 0;
     }

@@ -17,28 +17,23 @@ static char *type_name(ItemType item_type) {
   return "unknown";
 }
 
-int handle_add(Inventory *inventory) {
-  printf(CLEAR_SCREEN);
-  printf(CURSOR_HOME);
-  printf("/// Tambah Menu ///\n");
+static int input_item(int *type, char name[], char desc[], double *price) {
   printf("Kelompok:\n  1. Semen  2. Cat  3. Keramik  4. Sanitasi  5. Elektronik\n");
-  printf("Masukkan tipe menu (1-5): ");
+  printf("Masukkan kelompok menu (1-5): ");
   char type_input[16];
   fgets(type_input, 16, stdin);
   type_input[strcspn(type_input, "\r\n")] = '\0';
-  int type = atoi(type_input);
-  if (type < 1 || type > 5) {
+  *type = atoi(type_input);
+  if (*type < 1 || *type > 5) {
     printf("Masukkan angka 1-5.\n");
     return -1;
   }
 
   printf("Nama      : ");
-  char name[NAME_MAX_LEN];
   fgets(name, NAME_MAX_LEN, stdin);
   name[strcspn(name, "\r\n")] = '\0';
   
   printf("Deskripsi : ");
-  char desc[DESC_MAX_LEN];
   fgets(desc, DESC_MAX_LEN, stdin);
   desc[strcspn(desc, "\r\n")] = '\0';
 
@@ -49,9 +44,23 @@ int handle_add(Inventory *inventory) {
 
   char *eptr;
   errno = 0;
-  double price = strtod(price_input, &eptr);
-  if (*eptr != '\0' || errno == ERANGE || price < 0) {
+  *price = strtod(price_input, &eptr);
+  if (*eptr != '\0' || errno == ERANGE || *price < 0) {
     printf("Invalid price %s\n", price_input);
+    return -1;
+  }
+}
+
+int handle_add(Inventory *inventory) {
+  printf(CLEAR_SCREEN);
+  printf(CURSOR_HOME);
+  printf("/// Tambah Menu ///\n");
+  int type;
+  char name[NAME_MAX_LEN];
+  char desc[DESC_MAX_LEN];
+  char price_input[32];
+  double price;
+  if (input_item(&type, name, desc, &price) == -1) {
     return -1;
   }
 
@@ -62,11 +71,69 @@ int handle_add(Inventory *inventory) {
 }
 
 int handle_update(Inventory *inventory) {
+  printf(CLEAR_SCREEN);
+  printf(CURSOR_HOME);
+  printf("/// Update Menu ///\n");
+  list_inventory(inventory);
+  printf("\nEnter index to update: ");
+  int index = -1;
+  scanf("%d", &index);
+  getchar(); // consume trailing newline
+  index--;
+  if (index < 0 || index > inventory->size) {
+    printf("Index %d out of range.\n", index);
+  }
 
+  Item *item = inventory_at(inventory, index);
+  printf("Item to update:\n");
+  printf("Kelompok  : %s\nNama      : %s\nDeskripsi : %s\nHarga     : %lf\n\n",
+    type_name(item->type), item->name, item->description, item->price
+  );
+
+  int type;
+  char name[NAME_MAX_LEN];
+  char desc[DESC_MAX_LEN];
+  double price;
+  if (input_item(&type, name, desc, &price) == -1) {
+    return -1;
+  }
+  if (inventory_update(inventory, index, (ItemType)type, name, desc, price) == -1) {
+    return -1;
+  }
+  printf("\nBerhasil ubah data.\n");
+  return 0;
 }
 
 int handle_remove(Inventory *inventory) {
+  printf(CLEAR_SCREEN);
+  printf(CURSOR_HOME);
+  printf("/// Remove Menu ///\n");
+  list_inventory(inventory);
 
+  printf("\nEnter index to remove: ");
+  int index = -1;
+  scanf("%d", &index);
+  getchar();
+  index--;
+  if (index < 0 || index > inventory->size) {
+    printf("Index %d out of range.\n", index);
+  }
+
+  Item *item = inventory_at(inventory, index);
+  printf("Item to remove:\n");
+  printf("Kelompok  : %s\nNama      : %s\nDeskripsi : %s\nHarga     : %lf\n\n",
+    type_name(item->type), item->name, item->description, item->price
+  );
+  char option;
+  printf("Yakin hapus? (Y/n): ");
+  scanf("%c", &option);
+  getchar();
+  if (option == 'Y') {
+    if (inventory_remove(inventory, index) == -1) return -1;
+  } else {
+    printf("Cancelled remove.\n");
+  }
+  return 0;
 }
 
 int list_inventory(Inventory *inventory) {
