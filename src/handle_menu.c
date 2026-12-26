@@ -3,6 +3,16 @@
 #include "terminal_constants.h"
 #include <stdio.h>
 
+static const char *menu_items[] = {
+  "(T) Tambah Data",
+  "(U) Ubah Data",
+  "(H) Hapus Data",
+  "(L) Tampilkan Data",
+  "(K) Keluar"
+};
+
+#define MENU_COUNT (int)(sizeof(menu_items) / sizeof(menu_items[0]))
+
 static void draw_menu();
 static void draw_row(int index, int is_selected);
 static int shortcut_select(int key);
