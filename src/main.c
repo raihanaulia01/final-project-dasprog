@@ -15,6 +15,7 @@ int main() {
   }
   if (storage_load(DATA_PATH, &inventory) == -1) {
     printf("Error loading data at %s\n", DATA_PATH);
+    free_inventory(&inventory);
     return 1;
   }
   
@@ -28,11 +29,12 @@ int main() {
       case UPDATE:      handle_update(&inventory); break;    
       case DELETE_ITEM: handle_remove(&inventory); break;
       case LIST:        handle_list(&inventory); break;
-      case EXIT:        reset_terminal(); return 0;
+      case EXIT:        free_inventory(&inventory); return 0;
     }
 
     if (storage_save(DATA_PATH, &inventory) == -1) {
       printf("Error saving data to %s\n", DATA_PATH);
+      free_inventory(&inventory);
       reset_terminal();
       return 1;
     }
