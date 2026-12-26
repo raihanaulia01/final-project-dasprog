@@ -17,10 +17,11 @@ int main() {
     printf("Error loading data at %s\n", DATA_PATH);
     return 1;
   }
-  init_terminal();
-
+  
   while (1) {
+    init_terminal();
     int choice = get_menu_choice();
+    reset_terminal();
     printf("\n");
     switch (choice) {
       case ADD:         handle_add(&inventory); break;
