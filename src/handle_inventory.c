@@ -75,6 +75,17 @@ static int input_item(int *type, char name[], char desc[], double *price) {
   return 0;
 }
 
+static int input_index(int inv_size) {
+  int index;
+  int ok = scanf("%d", &index);
+
+  int c;
+  while ((c = getchar()) != '\n' && c != EOF) {}
+
+  if (ok != 1 || index < 1 || index > inv_size) return -1;
+  return index - 1;
+}
+
 static int list_inventory(Inventory *inventory) {
   if (inventory == NULL) return -1;
   int n = inventory->size;
@@ -121,17 +132,9 @@ int handle_update(Inventory *inventory) {
   printf("/// Update Menu ///\n");
   list_inventory(inventory);
   printf("\nEnter index to update: ");
-  int index = -1;
-  
-  // TODO this automatically returns to the 
-  //      main menu when a character is entered. 
-  //      also the same in handle_remove.
-  //      check the return value of scanf?
-  scanf("%d", &index); 
-  getchar(); // consume trailing newline
-  index--;
-  if (index < 0 || index >= inventory->size) {
-    printf("Index %d out of range.\n", index+1);
+  int index = input_index(inventory->size);
+  if (index == -1) {
+    printf("Invalid index");
     return -1;
   }
 
@@ -162,12 +165,9 @@ int handle_remove(Inventory *inventory) {
   list_inventory(inventory);
 
   printf("\nEnter index to remove: ");
-  int index = -1;
-  scanf("%d", &index);
-  getchar();
-  index--;
-  if (index < 0 || index >= inventory->size) {
-    printf("Index %d out of range.\n", index+1);
+  int index = input_index(inventory->size);
+  if (index == -1) {
+    printf("Invalid index");
     return -1;
   }
 
