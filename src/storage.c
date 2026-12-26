@@ -5,11 +5,16 @@
 #include <errno.h>
 
 int storage_load(char path[], Inventory *inventory) {
+  errno = 0;
   FILE *fptr;
   fptr = fopen(path, "r"); 
-  if (fptr == NULL) return -1;
+  if (fptr == NULL) {
+    return errno == ENOENT ? 0 : -1;
+  }
   char line[LINE_BUFFER_SIZE];
+  int i = 0;
   while (fgets(line, LINE_BUFFER_SIZE, fptr) != NULL) {
+    i++;
     line[strcspn(line, "\r\n")] = '\0';
     char *data[5];
     int count = 0;
@@ -21,14 +26,16 @@ int storage_load(char path[], Inventory *inventory) {
 
     if (count != 4) {
       printf("Error loading inventory: invalid data length in menu\n");
-      printf("  at line: '%s'\n", line);
-      continue;
+      printf("  at line %d\n", i);
+      fclose(fptr);
+      return -1;
     }
 
     int item_type = atoi(data[0]); // TODO this is unsafe, change to strtol? (maybe)
     if (item_type < 1 || item_type > 5) {
       printf("Data type '%d' is out of range 1-5.\n", item_type);
-      continue;
+      fclose(fptr);
+      return -1;
     }
     
     char *eptr;
@@ -36,7 +43,8 @@ int storage_load(char path[], Inventory *inventory) {
     double price = strtod(data[3], &eptr);
     if (*eptr != '\0' || errno == ERANGE || price < 0) {
       printf("Invalid price %s\n", data[3]);
-      continue;
+      fclose(fptr);
+      return -1;
     }
 
     if (inventory_add(inventory, (ItemType)item_type, data[1], data[2], price) == -1) {

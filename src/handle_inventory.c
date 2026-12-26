@@ -17,15 +17,19 @@ static char *type_name(ItemType item_type) {
   return "unknown";
 }
 
-static int is_blank(const char *str) {
+static int check_str(const char *str) {
   if (str == NULL) return 1;
+  if (strlen(str) == 0) return 1;
+  int is_blank = 1;
   while (*str != '\0') {
     if (*str != ' ') {
-      return 0;
+      is_blank = 0;
+    } if (*str == '|') {
+      return 1;
     }
     str++;
   }
-  return 1;
+  return is_blank;
 }
 
 static int input_item(int *type, char name[], char desc[], double *price) {
@@ -43,18 +47,18 @@ static int input_item(int *type, char name[], char desc[], double *price) {
   printf("Nama      : ");
   fgets(name, NAME_MAX_LEN, stdin);
   name[strcspn(name, "\r\n")] = '\0';
-  if (is_blank(name)) {
-    printf("Nama tidak boleh kosong.\n");
+  if (check_str(name)) {
+    printf("Error: Input kosong atau mengandung '|'.\n");
     return -1;
   }
   
   printf("Deskripsi : ");
   fgets(desc, DESC_MAX_LEN, stdin);
-  if (is_blank(desc)) {
-    printf("Deskripsi tidak boleh kosong.\n");
+  desc[strcspn(desc, "\r\n")] = '\0';
+  if (check_str(desc)) {
+    printf("Error: Input kosong atau mengandung '|'.\n");
     return -1;
   }
-  desc[strcspn(desc, "\r\n")] = '\0';
 
   char price_input[32];
   printf("Harga     : ");
@@ -173,10 +177,10 @@ int handle_remove(Inventory *inventory) {
     type_name(item->type), item->name, item->description, item->price
   );
   char option;
-  printf("Yakin hapus? (Y/n): ");
+  printf("Yakin hapus? (y/N): ");
   scanf("%c", &option);
   getchar();
-  if (option == 'Y') {
+  if (option == 'y' || option == 'Y')  {
     if (inventory_remove(inventory, index) == -1) return -1;
     printf("Berhasil hapus.\n");
   } else {
